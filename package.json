@@ -1,7 +1,7 @@
 {
-  "name": "shame-clock-extension",
+  "name": "make-it-sound-like-i-read-it",
   "version": "1.0.0",
-  "description": "Tracks time on time-wasting sites with AI-generated guilt trips",
+  "description": "Summarizes articles into talking points - 100% free, local AI",
   "scripts": {
     "build": "webpack --mode production",
     "dev": "webpack --mode development --watch",
@@ -15,8 +15,11 @@
   },
   "keywords": [
     "productivity",
-    "time-tracking",
-    "browser-extension"
+    "summarization",
+    "articles",
+    "talking-points",
+    "browser-extension",
+    "local-ai"
   ],
   "author": "",
   "license": "MIT",

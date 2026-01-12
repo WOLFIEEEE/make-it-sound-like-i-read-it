@@ -3,603 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shame Clock — Settings</title>
+  <title>Make It Sound Like I Read It — Settings</title>
   <link rel="stylesheet" href="options.css">
-  <link rel="stylesheet" href="../utils/ui-helpers.css">
 </head>
 <body>
-  <!-- Onboarding Overlay -->
-  <div id="onboarding-overlay" class="onboarding-overlay" style="display: none;">
-    <div class="onboarding-modal">
-      <div class="onboarding-header">
-        <div class="onboarding-progress">
-          <div id="onboarding-progress-bar" class="onboarding-progress-fill" style="width: 20%;"></div>
-        </div>
-        <button id="onboarding-skip" class="btn-link">Skip Tutorial</button>
-      </div>
-      
-      <div class="onboarding-content">
-        <div id="onboarding-step-1" class="onboarding-step active">
-          <div class="onboarding-icon">⏰</div>
-          <h2>Welcome to Shame Clock</h2>
-          <p>Your personal accountability companion for mindful browsing. We'll help you stay focused by tracking time on distracting sites.</p>
-        </div>
+  <div class="options-container">
+    <header class="options-header">
+      <h1>📚 Make It Sound Like I Read It</h1>
+      <p class="subtitle">Settings & Configuration</p>
+    </header>
+
+    <nav class="options-nav">
+      <button class="nav-btn active" data-tab="general">General</button>
+      <button class="nav-btn" data-tab="formats">Formats</button>
+      <button class="nav-btn" data-tab="history">History</button>
+      <button class="nav-btn" data-tab="about">About</button>
+    </nav>
+
+    <main class="options-content">
+      <!-- General Settings -->
+      <section id="general-tab" class="options-tab active">
+        <h2>General Settings</h2>
         
-        <div id="onboarding-step-2" class="onboarding-step">
-          <div class="onboarding-icon">🌐</div>
-          <h2>Choose Your Distractions</h2>
-          <p>We've pre-selected common distracting sites. You can customize this list in the Monitored Sites section.</p>
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="auto-summarize">
+            <span>Automatically summarize articles on page load</span>
+          </label>
         </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="ai-enabled" checked>
+            <span>Use AI for summarization</span>
+          </label>
+          <p class="setting-description">Uses local AI model for better summaries (requires model download on first use)</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="save-history" checked>
+            <span>Save summary history</span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label for="max-history">Maximum history items</label>
+          <input type="number" id="max-history" value="50" min="10" max="200" class="input">
+        </div>
+
+        <div class="setting-group">
+          <label for="default-format">Default Summary Format</label>
+          <select id="default-format" class="input">
+            <option value="bullets" selected>Bullet Points</option>
+            <option value="paragraph">Paragraph</option>
+            <option value="qa">Q&A</option>
+            <option value="talking_points">Talking Points</option>
+            <option value="quotes">Key Quotes</option>
+            <option value="facts">Key Facts</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="default-length">Default Summary Length</label>
+          <select id="default-length" class="input">
+            <option value="short">Short (10%)</option>
+            <option value="medium" selected>Medium (20%)</option>
+            <option value="long">Long (30%)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Formats -->
+      <section id="formats-tab" class="options-tab">
+        <h2>Summary Formats</h2>
+        <p class="section-description">Enable or disable specific summary formats</p>
         
-        <div id="onboarding-step-3" class="onboarding-step">
-          <div class="onboarding-icon">🎭</div>
-          <h2>Pick Your Voice</h2>
-          <p>Choose who will remind you to stay focused: your future self, your mom, or historical figures.</p>
-        </div>
-        
-        <div id="onboarding-step-4" class="onboarding-step">
-          <div class="onboarding-icon">⚙️</div>
-          <h2>Set Your Limits</h2>
-          <p>Configure how long before you get reminded, and how often. You can adjust these anytime.</p>
-        </div>
-        
-        <div id="onboarding-step-5" class="onboarding-step">
-          <div class="onboarding-icon">🎉</div>
-          <h2>You're All Set!</h2>
-          <p>Start browsing mindfully. Visit any tracked site and we'll keep you accountable. Good luck!</p>
-        </div>
-      </div>
-      
-      <div class="onboarding-footer">
-        <button id="onboarding-prev" class="btn btn-secondary" style="display: none;">Back</button>
-        <button id="onboarding-next" class="btn btn-primary">Next</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="app-layout">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="logo">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 2L12.5 7.5L18 10L12.5 12.5L10 18L7.5 12.5L2 10L7.5 7.5L10 2Z" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">Shame Clock</span>
-          <span class="brand-version">v1.0.0</span>
-        </div>
-      </div>
-
-      <nav class="nav-menu">
-        <button class="nav-item active" data-tab="dashboard">
-          <svg class="nav-icon dashboard-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="10" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="2" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="10" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span class="nav-label">Dashboard</span>
-        </button>
-        <button class="nav-item" data-tab="goals">
-          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="9" cy="9" r="4" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="9" cy="9" r="1" fill="currentColor"/>
-          </svg>
-          <span class="nav-label">Goals</span>
-        </button>
-        <button class="nav-item" data-tab="sites">
-          <span class="nav-icon sites-icon"></span>
-          <span class="nav-label">Monitored Sites</span>
-        </button>
-        <button class="nav-item" data-tab="personas">
-          <span class="nav-icon personas-icon"></span>
-          <span class="nav-label">AI Personas</span>
-        </button>
-        <button class="nav-item" data-tab="popup">
-          <svg class="nav-icon settings-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M14.625 9C14.625 9.225 14.625 9.45 14.5875 9.675L15.75 10.8375C15.9 10.9875 15.9375 11.2125 15.825 11.4L14.775 12.975C14.6625 13.1625 14.4375 13.2375 14.25 13.1625L12.7875 12.6375C12.45 12.9375 12.075 13.1625 11.6625 13.3125L11.4375 14.85C11.4 15.075 11.2125 15.225 10.9875 15.225H7.0125C6.7875 15.225 6.6 15.075 6.5625 14.85L6.3375 13.3125C5.925 13.1625 5.55 12.9375 5.2125 12.6375L3.75 13.1625C3.5625 13.2375 3.3375 13.1625 3.225 12.975L2.175 11.4C2.0625 11.2125 2.1 10.9875 2.25 10.8375L3.4125 9.675C3.375 9.45 3.375 9.225 3.375 9C3.375 8.775 3.375 8.55 3.4125 8.325L2.25 7.1625C2.1 7.0125 2.0625 6.7875 2.175 6.6L3.225 5.025C3.3375 4.8375 3.5625 4.7625 3.75 4.8375L5.2125 5.3625C5.55 5.0625 5.925 4.8375 6.3375 4.6875L6.5625 3.15C6.6 2.925 6.7875 2.775 7.0125 2.775H10.9875C11.2125 2.775 11.4 2.925 11.4375 3.15L11.6625 4.6875C12.075 4.8375 12.45 5.0625 12.7875 5.3625L14.25 4.8375C14.4375 4.7625 14.6625 4.8375 14.775 5.025L15.825 6.6C15.9375 6.7875 15.9 7.0125 15.75 7.1625L14.5875 8.325C14.625 8.55 14.625 8.775 14.625 9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="nav-label">Behavior</span>
-        </button>
-        <button class="nav-item" data-tab="schedule">
-          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M9 5V9L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span class="nav-label">Schedule</span>
-        </button>
-        <button class="nav-item" data-tab="focus">
-          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <path d="M9 2V4M9 14V16M2 9H4M14 9H16M4.93 4.93L6.34 6.34M11.66 11.66L13.07 13.07M4.93 13.07L6.34 11.66M11.66 6.34L13.07 4.93" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span class="nav-label">Focus Sessions</span>
-        </button>
-        <button class="nav-item" data-tab="privacy">
-          <span class="nav-icon privacy-icon"></span>
-          <span class="nav-label">Privacy & Data</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <p>Stay focused, <br>stay human.</p>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="main-content">
-      <header class="content-header">
-        <div class="header-titles">
-          <h1 id="active-tab-title">Dashboard</h1>
-          <p id="active-tab-description">Comprehensive view of your browsing activity and time management insights.</p>
-        </div>
-        <div class="header-actions">
-          <p class="status-message" id="status-message"></p>
-          <button id="refresh-dashboard-btn" class="btn btn-secondary" style="display: none;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M13.5 2.5C12.5 1.5 11.1 1 9.5 1C5.9 1 3 3.9 3 7.5M2.5 13.5C3.5 14.5 4.9 15 6.5 15C10.1 15 13 12.1 13 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2.5 5.5L1 7L2.5 8.5M13.5 10.5L15 9L13.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Refresh
-          </button>
-          <button id="save-btn" class="btn btn-primary">Save Changes</button>
-        </div>
-      </header>
-
-      <div class="scroll-container">
-        <!-- Dashboard Tab -->
-        <div class="tab-content active" id="dashboard-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Today's Overview</h3>
-              <p>Your productivity snapshot for today</p>
+        <div class="formats-list">
+          <label class="format-item">
+            <input type="checkbox" data-format="bullets" checked>
+            <div class="format-info">
+              <div class="format-name">Bullet Points</div>
+              <div class="format-desc">Simple bullet list of main points</div>
             </div>
-            <div class="dashboard-stats">
-              <div class="stat-large">
-                <span class="stat-label">Total Time Tracked</span>
-                <span class="stat-value-large" id="dashboard-total-time">0m</span>
-              </div>
-              <div class="stat-large">
-                <span class="stat-label">Sites Visited</span>
-                <span class="stat-value-large" id="dashboard-site-count">0</span>
-              </div>
-              <div class="stat-large">
-                <span class="stat-label">Average per Site</span>
-                <span class="stat-value-large" id="dashboard-avg-time">0m</span>
-              </div>
-              <div class="stat-large">
-                <span class="stat-label">Top Site</span>
-                <span class="stat-value-large" id="dashboard-top-site" style="font-size: 18px;">—</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Site Activity Breakdown</h3>
-              <p>Time spent per monitored site today</p>
-            </div>
-            <div id="dashboard-sites-list" class="dashboard-list">
-              <div class="empty-state">
-                <div class="empty-icon">📊</div>
-                <p>No activity tracked yet today.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Weekly Summary</h3>
-              <p>Your activity over the past 7 days</p>
-            </div>
-            <div id="dashboard-weekly" class="weekly-summary">
-              <div class="empty-state">
-                <p>Weekly data will appear here after a few days of tracking.</p>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <!-- Goals Tab -->
-        <div class="tab-content" id="goals-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Your Goals</h3>
-              <p>Set time limits to help you stay accountable.</p>
-            </div>
-            
-            <div id="goals-list" class="goals-list">
-              <div class="empty-state">
-                <div class="empty-icon">🎯</div>
-                <p>No goals set yet. Add one to get started!</p>
-              </div>
-            </div>
-            
-            <div class="add-goal-section mt-24">
-              <h4>Add New Goal</h4>
-              <div class="goal-form">
-                <div class="form-row">
-                  <label>Goal Type</label>
-                  <select id="goal-type" class="input-modern">
-                    <option value="daily_limit">Daily Total Limit</option>
-                    <option value="site_limit">Site-Specific Limit</option>
-                    <option value="weekly_limit">Weekly Limit</option>
-                  </select>
-                </div>
-                <div class="form-row" id="goal-site-row" style="display: none;">
-                  <label>Site</label>
-                  <select id="goal-site" class="input-modern">
-                    <option value="">Select a site...</option>
-                  </select>
-                </div>
-                <div class="form-row">
-                  <label>Time Limit (minutes)</label>
-                  <input type="number" id="goal-target" class="input-modern" value="60" min="5" max="480">
-                </div>
-                <div class="form-row">
-                  <label>Goal Name</label>
-                  <input type="text" id="goal-name" class="input-modern" placeholder="e.g., Daily Distraction Limit">
-                </div>
-                <button id="add-goal-btn" class="btn btn-primary">Add Goal</button>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <!-- Sites Tab -->
-        <div class="tab-content" id="sites-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Community Standards</h3>
-              <p>Commonly identified distractions enabled by default.</p>
-            </div>
-            <div id="default-sites-list" class="sites-grid"></div>
-          </section>
-
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Custom Monitored Sites</h3>
-              <p>Add specific domains that personally distract you.</p>
-            </div>
-            <div class="add-site-box">
-              <input type="text" id="new-site-input" placeholder="e.g., news.ycombinator.com" class="input-modern">
-              <button id="add-site-btn" class="btn btn-secondary">Add domain</button>
-            </div>
-            <div id="user-sites-list" class="sites-list-modern"></div>
-          </section>
-        </div>
-
-        <!-- Personas Tab -->
-        <div class="tab-content" id="personas-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Voice & Tone</h3>
-              <p>Choose the personas that resonate most with your motivation style.</p>
-            </div>
-            <div id="personas-list" class="personas-grid-modern"></div>
-          </section>
-        </div>
-
-        <!-- Behavior (Popup) Tab -->
-        <div class="tab-content" id="popup-tab">
-          <!-- Quick Setup Presets -->
-          <section class="card" id="presets-section">
-            <div class="card-header">
-              <h3>Quick Setup</h3>
-              <p>Choose a preset to get started quickly, or customize below.</p>
-            </div>
-            <div class="presets-grid" id="presets-grid">
-              <!-- Presets will be rendered here -->
-            </div>
-          </section>
+          </label>
           
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Interaction Logic</h3>
-              <p>Configure how and when Shame Clock intervenes in your browsing.</p>
+          <label class="format-item">
+            <input type="checkbox" data-format="paragraph" checked>
+            <div class="format-info">
+              <div class="format-name">Paragraph</div>
+              <div class="format-desc">Coherent paragraph summary</div>
             </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Active Intervention</h4>
-                <p>Enable or disable the popup overlays on monitored sites.</p>
-              </div>
-              <label class="toggle-modern">
-                <input type="checkbox" id="popup-enabled">
-                <span class="toggle-switch-modern"></span>
-              </label>
+          </label>
+          
+          <label class="format-item">
+            <input type="checkbox" data-format="qa" checked>
+            <div class="format-info">
+              <div class="format-name">Q&A</div>
+              <div class="format-desc">Question and answer pairs</div>
             </div>
+          </label>
+          
+          <label class="format-item">
+            <input type="checkbox" data-format="talking_points" checked>
+            <div class="format-info">
+              <div class="format-name">Talking Points</div>
+              <div class="format-desc">Discussion-ready talking points</div>
+            </div>
+          </label>
+          
+          <label class="format-item">
+            <input type="checkbox" data-format="quotes" checked>
+            <div class="format-info">
+              <div class="format-name">Key Quotes</div>
+              <div class="format-desc">Important quotes from article</div>
+            </div>
+          </label>
+          
+          <label class="format-item">
+            <input type="checkbox" data-format="facts" checked>
+            <div class="format-info">
+              <div class="format-name">Key Facts</div>
+              <div class="format-desc">Just the facts, numbers, statistics</div>
+            </div>
+          </label>
+        </div>
+      </section>
 
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Patience Threshold</h4>
-                <p>Minutes to wait on a site before the first intervention.</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="min-time-popup" min="1" max="60">
-                <span class="unit">min</span>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Attention Span</h4>
-                <p>How long the intervention message remains visible (seconds).</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="popup-duration" min="5" max="120">
-                <span class="unit">sec</span>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Cooldown Period</h4>
-                <p>Minutes between consecutive interventions on the same site.</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="popup-cooldown" min="1" max="60">
-                <span class="unit">min</span>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Snooze Duration</h4>
-                <p>How long to snooze popups when dismissed (minutes).</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="snooze-duration" min="1" max="30" value="5">
-                <span class="unit">min</span>
-              </div>
-            </div>
-
-            <div class="setting-row border-none">
-              <div class="setting-info">
-                <h4>AI Synthesis</h4>
-                <p>Use local AI to generate unique messages instead of static templates.</p>
-              </div>
-              <label class="toggle-modern">
-                <input type="checkbox" id="ai-enabled">
-                <span class="toggle-switch-modern"></span>
-              </label>
-            </div>
-          </section>
+      <!-- History -->
+      <section id="history-tab" class="options-tab">
+        <h2>Summary History</h2>
+        
+        <div class="history-controls">
+          <button id="clear-history-btn" class="btn btn-secondary">Clear History</button>
+          <button id="export-history-btn" class="btn btn-secondary">Export History</button>
         </div>
 
-        <!-- Schedule Tab -->
-        <div class="tab-content" id="schedule-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Quiet Hours</h3>
-              <p>Set times when popups should be suppressed.</p>
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Enable Quiet Hours</h4>
-                <p>No intervention popups during quiet hours.</p>
-              </div>
-              <label class="toggle-modern">
-                <input type="checkbox" id="quiet-hours-enabled">
-                <span class="toggle-switch-modern"></span>
-              </label>
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Quiet Hours Start</h4>
-                <p>When quiet hours begin.</p>
-              </div>
-              <input type="time" id="quiet-hours-start" class="input-modern" value="22:00">
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Quiet Hours End</h4>
-                <p>When quiet hours end.</p>
-              </div>
-              <input type="time" id="quiet-hours-end" class="input-modern" value="08:00">
-            </div>
-          </section>
+        <div id="history-list-full" class="history-list-full"></div>
+      </section>
 
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Work Hours</h3>
-              <p>Be stricter during work hours.</p>
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Enable Work Hours Mode</h4>
-                <p>Stricter thresholds during work hours.</p>
-              </div>
-              <label class="toggle-modern">
-                <input type="checkbox" id="work-hours-enabled">
-                <span class="toggle-switch-modern"></span>
-              </label>
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Work Hours</h4>
-                <p>Define your work schedule.</p>
-              </div>
-              <div class="time-range">
-                <input type="time" id="work-hours-start" class="input-modern" value="09:00">
-                <span>to</span>
-                <input type="time" id="work-hours-end" class="input-modern" value="17:00">
-              </div>
-            </div>
-            
-            <div class="setting-row border-none">
-              <div class="setting-info">
-                <h4>Weekend Mode</h4>
-                <p>Be more lenient on weekends.</p>
-              </div>
-              <label class="toggle-modern">
-                <input type="checkbox" id="weekend-mode">
-                <span class="toggle-switch-modern"></span>
-              </label>
-            </div>
-          </section>
+      <!-- About -->
+      <section id="about-tab" class="options-tab">
+        <h2>About</h2>
+        
+        <div class="about-content">
+          <p><strong>Make It Sound Like I Read It</strong> summarizes articles into talking points.</p>
+          <p>100% free, privacy-first, and runs entirely on local AI in your browser.</p>
+          
+          <h3>Features</h3>
+          <ul>
+            <li>Multiple summary formats (bullets, paragraph, Q&A, talking points)</li>
+            <li>Customizable summary length</li>
+            <li>PDF support</li>
+            <li>Smart highlights</li>
+            <li>Summary history</li>
+            <li>Export options</li>
+            <li>Local AI processing (no data sent to servers)</li>
+          </ul>
+
+          <h3>Privacy</h3>
+          <p>All processing happens locally in your browser. No data is sent to external servers.</p>
+
+          <h3>Version</h3>
+          <p>1.0.0</p>
         </div>
-
-        <!-- Focus Sessions Tab -->
-        <div class="tab-content" id="focus-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Focus Sessions (Pomodoro)</h3>
-              <p>Track productive focus time with the Pomodoro technique.</p>
-            </div>
-            
-            <div id="focus-session-active" class="focus-session-card" style="display: none;">
-              <div class="focus-session-header">
-                <h4 id="focus-session-type">Focus Session</h4>
-                <span id="focus-session-timer" class="focus-timer-large">25:00</span>
-              </div>
-              <div class="focus-session-progress">
-                <div id="focus-progress-bar" class="focus-progress" style="width: 0%;"></div>
-              </div>
-              <div class="focus-session-actions">
-                <button id="focus-pause-btn" class="btn btn-secondary">Pause</button>
-                <button id="focus-stop-btn" class="btn btn-danger-modern">Stop</button>
-              </div>
-            </div>
-            
-            <div id="focus-session-start" class="focus-start-section">
-              <div class="focus-presets">
-                <button class="focus-preset-btn" data-duration="25">25 min</button>
-                <button class="focus-preset-btn" data-duration="45">45 min</button>
-                <button class="focus-preset-btn" data-duration="60">60 min</button>
-                <button class="focus-preset-btn custom" data-duration="custom">Custom</button>
-              </div>
-              <button id="start-focus-btn" class="btn btn-primary btn-large">Start Focus Session</button>
-            </div>
-          </section>
-
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Today's Focus Stats</h3>
-              <p>Your focus session statistics for today.</p>
-            </div>
-            <div class="focus-stats-grid">
-              <div class="focus-stat">
-                <span class="focus-stat-value" id="focus-total-time">0m</span>
-                <span class="focus-stat-label">Total Focus Time</span>
-              </div>
-              <div class="focus-stat">
-                <span class="focus-stat-value" id="focus-sessions-count">0</span>
-                <span class="focus-stat-label">Sessions Completed</span>
-              </div>
-              <div class="focus-stat">
-                <span class="focus-stat-value" id="focus-streak">0</span>
-                <span class="focus-stat-label">Day Streak</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="card mt-24">
-            <div class="card-header">
-              <h3>Pomodoro Settings</h3>
-              <p>Customize your focus session durations.</p>
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Focus Duration</h4>
-                <p>Default focus session length.</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="pomodoro-focus" min="5" max="90" value="25">
-                <span class="unit">min</span>
-              </div>
-            </div>
-            
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Short Break</h4>
-                <p>Break between focus sessions.</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="pomodoro-short-break" min="1" max="15" value="5">
-                <span class="unit">min</span>
-              </div>
-            </div>
-            
-            <div class="setting-row border-none">
-              <div class="setting-info">
-                <h4>Long Break</h4>
-                <p>Break after 4 focus sessions.</p>
-              </div>
-              <div class="input-stepper">
-                <input type="number" id="pomodoro-long-break" min="5" max="30" value="15">
-                <span class="unit">min</span>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <!-- Privacy Tab -->
-        <div class="tab-content" id="privacy-tab">
-          <section class="card">
-            <div class="card-header">
-              <h3>Your Data Sovereignty</h3>
-              <p>Everything stays local. We don't have servers, so we can't see your data.</p>
-            </div>
-            
-            <div class="data-manifesto">
-              <div class="manifesto-item">
-                <span class="manifesto-bullet"></span>
-                <p><strong>Tracking:</strong> Only domains in your monitored list are tracked.</p>
-              </div>
-              <div class="manifesto-item">
-                <span class="manifesto-bullet"></span>
-                <p><strong>Storage:</strong> All time-logs are stored in your browser's local storage.</p>
-              </div>
-              <div class="manifesto-item">
-                <span class="manifesto-bullet"></span>
-                <p><strong>AI:</strong> Generation happens on your device using Transformers.js.</p>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Data Retention</h4>
-                <p>How long to keep tracking data.</p>
-              </div>
-              <select id="data-retention" class="input-modern">
-                <option value="30">30 days</option>
-                <option value="60">60 days</option>
-                <option value="90">90 days</option>
-                <option value="0">Unlimited</option>
-              </select>
-            </div>
-
-            <div class="danger-zone">
-              <div class="danger-info">
-                <h4>Reset or Migrate</h4>
-                <p>Take your data with you or wipe the slate clean.</p>
-              </div>
-              <div class="danger-actions">
-                <button id="export-data-btn" class="btn btn-outline">Export JSON</button>
-                <button id="import-data-btn" class="btn btn-outline">Import</button>
-                <button id="clear-data-btn" class="btn btn-danger-modern">Wipe All Data</button>
-              </div>
-            </div>
-            
-            <input type="file" id="import-file-input" accept=".json" style="display: none;">
-          </section>
-
-          <div class="privacy-footer">
-            <p>Read our commitment to <a href="privacy-policy.html" target="_blank">Privacy & Ethics</a></p>
-            <button id="reset-btn" class="btn btn-link">Reset to Factory Defaults</button>
-          </div>
-        </div>
-      </div>
+      </section>
     </main>
   </div>
 

@@ -1,13 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Shame Clock",
+  "name": "Make It Sound Like I Read It",
   "version": "1.0.0",
-  "description": "Tracks time on time-wasting sites with AI-generated guilt trips from your future self, mom, or historical figures",
+  "description": "Summarizes articles into talking points - 100% free, local AI",
   "permissions": [
-    "tabs",
     "storage",
-    "notifications",
-    "activeTab"
+    "activeTab",
+    "tabs"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -39,7 +38,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["content/popup-overlay.css"],
+      "resources": [],
       "matches": ["<all_urls>"]
     }
   ],
@@ -48,12 +47,8 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "shame-clock@extension",
-      "strict_min_version": "109.0",
-      "data_collection_permissions": {
-        "required": ["domain_names", "time_tracking"],
-        "optional": []
-      }
+      "id": "make-it-sound-like-i-read-it@extension",
+      "strict_min_version": "109.0"
     }
   }
 }
